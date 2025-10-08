@@ -1,1 +1,7 @@
 project_id = "gjmpppxmossovutxeofa"
+
+[functions.init-knowledge-base]
+verify_jwt = false
+
+[functions.chat-rag]
+verify_jwt = false
