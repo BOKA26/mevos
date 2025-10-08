@@ -45,14 +45,25 @@ const Header = () => {
       {/* Navigation principale */}
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between py-4">
-          {/* Logo et nom */}
-          <Link to="/" className="flex items-center gap-3 group">
-            <img src={logo} alt="Logo MEVOS" className="h-12 w-12 transition-transform group-hover:scale-105" />
-            <div className="hidden md:block">
-              <h1 className="text-xl font-bold text-foreground leading-tight">MEVOS</h1>
-              <p className="text-xs text-muted-foreground">Mission Evangelique La Voie du Salut</p>
-            </div>
-          </Link>
+          <div className="flex items-center gap-3">
+            {/* Menu Mobile Toggle */}
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="lg:hidden p-2 text-foreground hover:bg-muted rounded-lg transition-colors"
+              aria-label="Toggle menu"
+            >
+              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+
+            {/* Logo et nom */}
+            <Link to="/" className="flex items-center gap-3 group">
+              <img src={logo} alt="Logo MEVOS" className="h-12 w-12 transition-transform group-hover:scale-105" />
+              <div className="hidden md:block">
+                <h1 className="text-xl font-bold text-foreground leading-tight">MEVOS</h1>
+                <p className="text-xs text-muted-foreground">Mission Evangelique La Voie du Salut</p>
+              </div>
+            </Link>
+          </div>
 
           {/* Navigation Desktop */}
           <nav className="hidden lg:flex items-center gap-1">
@@ -80,15 +91,6 @@ const Header = () => {
               <Link to="/services#priere">Demander la prière</Link>
             </Button>
           </div>
-
-          {/* Menu Mobile Toggle */}
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="lg:hidden p-2 text-foreground hover:bg-muted rounded-lg transition-colors"
-            aria-label="Toggle menu"
-          >
-            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
         </div>
 
         {/* Menu Mobile */}
