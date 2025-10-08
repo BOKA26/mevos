@@ -1,9 +1,9 @@
 import { MessageCircle } from "lucide-react";
 
 const WhatsAppButton = () => {
-  const phoneNumber = "0747882243";
+  const phoneNumber = "33747882243"; // Format international: +33 7 47 88 22 43
   const message = "Bonjour, je souhaiterais obtenir des informations sur MEVOS.";
-  const whatsappUrl = `https://wa.me/${phoneNumber.replace(/\s/g, "")}?text=${encodeURIComponent(message)}`;
+  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
   return (
     <a
