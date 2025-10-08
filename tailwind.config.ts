@@ -80,10 +80,28 @@ export default {
             height: "0",
           },
         },
+        "whatsapp-glow": {
+          "0%, 100%": {
+            boxShadow: "0 0 20px rgba(37, 211, 102, 0.6), 0 0 40px rgba(37, 211, 102, 0.4), 0 0 60px rgba(37, 211, 102, 0.2)",
+          },
+          "50%": {
+            boxShadow: "0 0 30px rgba(37, 211, 102, 0.8), 0 0 60px rgba(37, 211, 102, 0.6), 0 0 90px rgba(37, 211, 102, 0.4)",
+          },
+        },
+        "whatsapp-bounce": {
+          "0%, 100%": {
+            transform: "translateY(0)",
+          },
+          "50%": {
+            transform: "translateY(-10px)",
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "whatsapp-glow": "whatsapp-glow 2s ease-in-out infinite",
+        "whatsapp-bounce": "whatsapp-bounce 2s ease-in-out infinite",
       },
     },
   },
