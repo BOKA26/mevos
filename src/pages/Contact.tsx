@@ -6,6 +6,17 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Phone, Mail, MapPin, Clock, Send, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { z } from "zod";
+
+// Validation schema
+const contactSchema = z.object({
+  nom: z.string().trim().min(1, "Le nom est requis").max(100, "Le nom doit faire moins de 100 caractères"),
+  email: z.string().trim().email("Email invalide").max(255, "L'email doit faire moins de 255 caractères"),
+  telephone: z.string().trim().min(1, "Le téléphone est requis").max(20, "Le téléphone doit faire moins de 20 caractères"),
+  sujet: z.string().trim().min(1, "Le sujet est requis").max(200, "Le sujet doit faire moins de 200 caractères"),
+  message: z.string().trim().min(1, "Le message est requis").max(2000, "Le message doit faire moins de 2000 caractères"),
+});
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -15,12 +26,41 @@ const Contact = () => {
     sujet: "",
     message: "",
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulation d'envoi - à connecter avec un backend
-    toast.success("Votre message a été envoyé avec succès. Nous vous répondrons bientôt !");
-    setFormData({ nom: "", email: "", telephone: "", sujet: "", message: "" });
+    setIsSubmitting(true);
+
+    try {
+      // Validate form data
+      const validatedData = contactSchema.parse(formData);
+
+      // Insert into Supabase
+      const { error } = await supabase
+        .from('contact_messages')
+        .insert([{
+          nom: validatedData.nom,
+          email: validatedData.email,
+          telephone: validatedData.telephone,
+          sujet: validatedData.sujet,
+          message: validatedData.message,
+        }]);
+
+      if (error) throw error;
+
+      toast.success("Votre message a été envoyé avec succès. Nous vous répondrons bientôt !");
+      setFormData({ nom: "", email: "", telephone: "", sujet: "", message: "" });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        toast.error(error.errors[0].message);
+      } else {
+        console.error('Error submitting contact form:', error);
+        toast.error("Une erreur est survenue. Veuillez réessayer.");
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -228,9 +268,9 @@ const Contact = () => {
                       />
                     </div>
 
-                    <Button type="submit" size="lg" className="w-full md:w-auto">
+                    <Button type="submit" size="lg" className="w-full md:w-auto" disabled={isSubmitting}>
                       <Send className="mr-2 h-5 w-5" />
-                      Envoyer le message
+                      {isSubmitting ? "Envoi en cours..." : "Envoyer le message"}
                     </Button>
 
                     <p className="text-xs text-muted-foreground mt-4">
