@@ -108,7 +108,7 @@ const Footer = () => {
             © {new Date().getFullYear()} MEVOS - Mission Evangelique La Voie du Salut. Tous droits réservés.
           </p>
           <p className="flex items-center gap-1">
-            Fait avec <Heart className="h-3.5 w-3.5 text-primary fill-primary" /> pour la gloire de Dieu
+            Pour la gloire de Dieu
           </p>
         </div>
 
