@@ -1,3 +1,4 @@
+// Header component with authentication
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X, Phone, Mail, User, Shield } from "lucide-react";
