@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
+import Chatbot from "./components/Chatbot";
 import Accueil from "./pages/Accueil";
 import Mission from "./pages/Mission";
 import Services from "./pages/Services";
@@ -45,6 +46,7 @@ const App = () => (
         </Routes>
         <Footer />
         <WhatsAppButton />
+        <Chatbot />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
