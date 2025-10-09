@@ -44,6 +44,36 @@ export type Database = {
         }
         Relationships: []
       }
+      demandes_visite_mission: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          message: string | null
+          nom: string
+          telephone: string
+          type_demande: Database["public"]["Enums"]["demande_type"]
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          message?: string | null
+          nom: string
+          telephone: string
+          type_demande: Database["public"]["Enums"]["demande_type"]
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string | null
+          nom?: string
+          telephone?: string
+          type_demande?: Database["public"]["Enums"]["demande_type"]
+        }
+        Relationships: []
+      }
       knowledge_base: {
         Row: {
           content: string
@@ -233,6 +263,7 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
+      demande_type: "visite" | "mission"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -361,6 +392,7 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "moderator", "user"],
+      demande_type: ["visite", "mission"],
     },
   },
 } as const

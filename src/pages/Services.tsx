@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Church, BookOpen, Heart, Users, Megaphone, Clock, Send } from "lucide-react";
 import { toast } from "sonner";
 import prayerImage from "@/assets/prayer-community.jpg";
+import VisiteMissionForm from "@/components/VisiteMissionForm";
 
 const Services = () => {
   const [formData, setFormData] = useState({
@@ -16,6 +17,9 @@ const Services = () => {
     sujet: "",
     message: "",
   });
+
+  const [visiteDialogOpen, setVisiteDialogOpen] = useState(false);
+  const [missionDialogOpen, setMissionDialogOpen] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -105,7 +109,7 @@ const Services = () => {
                 <p className="text-muted-foreground leading-relaxed mb-4">
                   Notre équipe rend visite aux malades, aux personnes âgées et aux familles en difficulté. Nous offrons un soutien spirituel, émotionnel et matériel selon les besoins.
                 </p>
-                <Button variant="outline" className="w-full">
+                <Button variant="outline" className="w-full" onClick={() => setVisiteDialogOpen(true)}>
                   Demander une visite
                 </Button>
               </CardContent>
@@ -149,7 +153,7 @@ const Services = () => {
                 <p className="text-muted-foreground leading-relaxed mb-4">
                   Nous organisons régulièrement des campagnes d'évangélisation dans les quartiers, les écoles et les lieux publics pour annoncer Jésus-Christ. Rejoignez-nous pour être des témoins actifs !
                 </p>
-                <Button variant="outline" className="w-full">
+                <Button variant="outline" className="w-full" onClick={() => setMissionDialogOpen(true)}>
                   Participer aux missions
                 </Button>
               </CardContent>
@@ -300,6 +304,18 @@ const Services = () => {
           </div>
         </div>
       </section>
+
+      {/* Dialogs */}
+      <VisiteMissionForm 
+        open={visiteDialogOpen} 
+        onOpenChange={setVisiteDialogOpen}
+        defaultType="visite"
+      />
+      <VisiteMissionForm 
+        open={missionDialogOpen} 
+        onOpenChange={setMissionDialogOpen}
+        defaultType="mission"
+      />
     </div>
   );
 };
