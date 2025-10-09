@@ -85,6 +85,9 @@ const Header = () => {
           {/* CTA Desktop */}
           <div className="hidden lg:flex items-center gap-3">
             <Button asChild variant="outline" size="sm">
+              <Link to="/auth">Connexion</Link>
+            </Button>
+            <Button asChild variant="outline" size="sm">
               <Link to="/contact">Nous contacter</Link>
             </Button>
             <Button asChild variant="hero" size="sm">
@@ -111,6 +114,9 @@ const Header = () => {
               </Link>
             ))}
             <div className="pt-4 space-y-2">
+              <Button asChild variant="outline" className="w-full" onClick={() => setIsMenuOpen(false)}>
+                <Link to="/auth">Connexion</Link>
+              </Button>
               <Button asChild variant="outline" className="w-full" onClick={() => setIsMenuOpen(false)}>
                 <Link to="/contact">Nous contacter</Link>
               </Button>
