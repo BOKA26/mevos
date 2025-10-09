@@ -1,12 +1,55 @@
-import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone, Mail } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Menu, X, Phone, Mail, User, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { supabase } from "@/integrations/supabase/client";
 import logo from "@/assets/mevos-logo.png";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    checkAuth();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
+      checkAuth();
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const checkAuth = async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+    setIsAuthenticated(!!user);
+
+    if (user) {
+      const { data: roles } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", user.id);
+      
+      setIsAdmin(roles?.some(r => r.role === "admin") ?? false);
+    } else {
+      setIsAdmin(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    navigate("/");
+  };
 
   const navLinks = [
     { name: "Accueil", path: "/" },
@@ -85,11 +128,46 @@ const Header = () => {
           {/* CTA Desktop */}
           <div className="hidden lg:flex items-center gap-3">
             <Button asChild variant="outline" size="sm">
-              <Link to="/auth">Connexion</Link>
-            </Button>
-            <Button asChild variant="outline" size="sm">
               <Link to="/contact">Nous contacter</Link>
             </Button>
+            
+            {isAuthenticated ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" size="sm">
+                    <User className="h-4 w-4 mr-2" />
+                    Mon compte
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56">
+                  <DropdownMenuLabel>Mon compte</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link to="/profil" className="cursor-pointer">
+                      <User className="h-4 w-4 mr-2" />
+                      Mon profil
+                    </Link>
+                  </DropdownMenuItem>
+                  {isAdmin && (
+                    <DropdownMenuItem asChild>
+                      <Link to="/admin" className="cursor-pointer">
+                        <Shield className="h-4 w-4 mr-2" />
+                        Administration
+                      </Link>
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">
+                    Déconnexion
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Button asChild variant="outline" size="sm">
+                <Link to="/auth">Connexion</Link>
+              </Button>
+            )}
+            
             <Button asChild variant="hero" size="sm">
               <Link to="/services#priere">Demander la prière</Link>
             </Button>
@@ -115,11 +193,42 @@ const Header = () => {
             ))}
             <div className="pt-4 space-y-2">
               <Button asChild variant="outline" className="w-full" onClick={() => setIsMenuOpen(false)}>
-                <Link to="/auth">Connexion</Link>
-              </Button>
-              <Button asChild variant="outline" className="w-full" onClick={() => setIsMenuOpen(false)}>
                 <Link to="/contact">Nous contacter</Link>
               </Button>
+              
+              {isAuthenticated ? (
+                <>
+                  <Button asChild variant="outline" className="w-full" onClick={() => setIsMenuOpen(false)}>
+                    <Link to="/profil">
+                      <User className="h-4 w-4 mr-2" />
+                      Mon profil
+                    </Link>
+                  </Button>
+                  {isAdmin && (
+                    <Button asChild variant="outline" className="w-full" onClick={() => setIsMenuOpen(false)}>
+                      <Link to="/admin">
+                        <Shield className="h-4 w-4 mr-2" />
+                        Administration
+                      </Link>
+                    </Button>
+                  )}
+                  <Button 
+                    variant="outline" 
+                    className="w-full" 
+                    onClick={() => {
+                      setIsMenuOpen(false);
+                      handleLogout();
+                    }}
+                  >
+                    Déconnexion
+                  </Button>
+                </>
+              ) : (
+                <Button asChild variant="outline" className="w-full" onClick={() => setIsMenuOpen(false)}>
+                  <Link to="/auth">Connexion</Link>
+                </Button>
+              )}
+              
               <Button asChild variant="hero" className="w-full" onClick={() => setIsMenuOpen(false)}>
                 <Link to="/services#priere">Demander la prière</Link>
               </Button>
