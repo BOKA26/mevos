@@ -1,9 +1,9 @@
 import { MessageCircle } from "lucide-react";
 
 const WhatsAppButton = () => {
-  const phoneNumber = "33747882243"; // Format international: +33 7 47 88 22 43
+  const phoneNumber = "2250747882243"; // Format international: +225 07 47 88 22 43 (Côte d'Ivoire)
   const message = "Bonjour, je souhaite plus d'informations.";
-  const whatsappUrl = `https://web.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
+  const whatsappUrl = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
 
   return (
     <a

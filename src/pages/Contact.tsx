@@ -105,10 +105,11 @@ const Contact = () => {
                     01 41 63 49 93
                   </a>
                   <a
-                    href="https://wa.me/0747882243"
+                    href="https://api.whatsapp.com/send?phone=2250747882243&text=Bonjour%2C%20je%20souhaite%20plus%20d%27informations."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-[#25D366] hover:underline text-sm mt-2"
+                    aria-label="Écrire sur WhatsApp – 07 47 88 22 43"
                   >
                     WhatsApp disponible
                     <ExternalLink className="h-3 w-3" />
