@@ -103,7 +103,7 @@ const Header = () => {
             <Link to="/" className="flex items-center gap-3 group">
               <img src={logo} alt="Logo MEVOS" className="h-12 w-12 transition-transform group-hover:scale-105" />
               <div className="hidden md:block">
-                <h1 className="text-xl font-bold text-foreground leading-tight">MEVOS</h1>
+                <p className="text-xl font-bold text-foreground leading-tight">MEVOS</p>
                 <p className="text-xs text-muted-foreground">Mission Evangelique La Voie du Salut</p>
               </div>
             </Link>

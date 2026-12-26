@@ -4,7 +4,20 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Heart, Users, BookOpen, HandHeart, Volume2, PhoneCall } from "lucide-react";
 import heroImage from "@/assets/hero-mevos.jpg";
 
+const VERSETS = [
+  ["Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle.", "Jean 3:16"],
+  ["L'Éternel est mon berger : je ne manquerai de rien.", "Psaume 23:1"],
+  ["Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos.", "Matthieu 11:28"],
+  ["Je puis tout par celui qui me fortifie.", "Philippiens 4:13"],
+  ["Je suis le chemin, la vérité, et la vie. Nul ne vient au Père que par moi.", "Jean 14:6"],
+  ["Le secours me vient de l'Éternel, qui a fait les cieux et la terre.", "Psaume 121:2"],
+  ["Dieu est pour nous un refuge et un appui, un secours qui ne manque jamais dans la détresse.", "Psaume 46:2"],
+];
+
 const Accueil = () => {
+  // Un verset par jour, le même pour tous les visiteurs
+  const [verset, reference] = VERSETS[Math.floor(Date.now() / 86400000) % VERSETS.length];
+
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
@@ -51,9 +64,9 @@ const Accueil = () => {
             </CardHeader>
             <CardContent>
               <blockquote className="text-center italic text-lg leading-relaxed text-foreground">
-                "Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle."
+                « {verset} »
               </blockquote>
-              <p className="text-center mt-4 font-semibold text-primary">Jean 3:16</p>
+              <p className="text-center mt-4 font-semibold text-primary">{reference}</p>
             </CardContent>
           </Card>
         </div>

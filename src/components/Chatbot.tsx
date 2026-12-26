@@ -46,7 +46,7 @@ const Chatbot = () => {
       console.error("Error sending message:", error);
       toast({
         title: "Erreur",
-        description: "Impossible d'envoyer le message. Veuillez réessayer.",
+        description: "L'assistant ne répond pas. Écrivez-nous sur WhatsApp au 07 47 88 22 43.",
         variant: "destructive",
       });
     } finally {

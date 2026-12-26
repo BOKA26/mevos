@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Phone, Mail, MapPin, Clock, Send, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
+import { proposerWhatsApp } from "@/lib/whatsapp";
 import { supabase } from "@/integrations/supabase/client";
 import { z } from "zod";
 
@@ -55,7 +56,7 @@ const Contact = () => {
         toast.error(error.errors[0].message);
       } else {
         console.error('Error submitting contact form:', error);
-        toast.error("Une erreur est survenue. Veuillez réessayer.");
+        proposerWhatsApp([`Bonjour, je suis ${formData.nom}.`, formData.sujet && `Sujet : ${formData.sujet}`, formData.message, formData.telephone && `Téléphone : ${formData.telephone}`, formData.email && `E-mail : ${formData.email}`]);
       }
     } finally {
       setIsSubmitting(false);

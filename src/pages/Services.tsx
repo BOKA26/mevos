@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Church, BookOpen, Heart, Users, Megaphone, Clock, Send } from "lucide-react";
 import { toast } from "sonner";
+import { ouvrirWhatsApp } from "@/lib/whatsapp";
 import prayerImage from "@/assets/prayer-community.jpg";
 import VisiteMissionForm from "@/components/VisiteMissionForm";
 
@@ -23,8 +24,15 @@ const Services = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulation d'envoi - à connecter avec un backend
-    toast.success("Votre demande de prière a été envoyée. Que Dieu vous bénisse !");
+    // La demande part par WhatsApp : la personne relit son message et l'envoie elle-même.
+    ouvrirWhatsApp([
+      `Bonjour, je suis ${formData.nom}. J'ai une demande de prière.`,
+      formData.sujet && `Sujet : ${formData.sujet}`,
+      formData.message,
+      formData.contact && `Contact : ${formData.contact}`,
+      formData.email && `E-mail : ${formData.email}`,
+    ]);
+    toast.success("Votre demande est prête dans WhatsApp. Appuyez sur Envoyer pour nous la transmettre.");
     setFormData({ nom: "", contact: "", email: "", sujet: "", message: "" });
   };
 
@@ -291,7 +299,7 @@ const Services = () => {
 
                     <Button type="submit" className="w-full" size="lg">
                       <Send className="mr-2 h-5 w-5" />
-                      Envoyer ma demande
+                      Envoyer par WhatsApp
                     </Button>
 
                     <p className="text-xs text-muted-foreground text-center">

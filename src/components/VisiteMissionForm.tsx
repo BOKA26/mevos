@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { toast } from "sonner";
+import { proposerWhatsApp } from "@/lib/whatsapp";
 import { supabase } from "@/integrations/supabase/client";
 import { Send } from "lucide-react";
 
@@ -73,7 +74,7 @@ const VisiteMissionForm = ({ open, onOpenChange, defaultType = "visite" }: Visit
       onOpenChange(false);
     } catch (error) {
       console.error("Error submitting form:", error);
-      toast.error("Une erreur est survenue. Veuillez réessayer.");
+      proposerWhatsApp([`Bonjour, je suis ${data.nom}.`, data.type_demande === "visite" ? "Je demande une visite." : "Je souhaite participer aux missions.", data.message, `Téléphone : ${data.telephone}`, `E-mail : ${data.email}`]);
     } finally {
       setIsSubmitting(false);
     }
