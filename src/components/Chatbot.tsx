@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { MessageCircle, X, Send, Loader2 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { repondre } from "@/lib/assistant";
 import { useToast } from "@/hooks/use-toast";
 
 interface Message {
@@ -32,16 +32,8 @@ const Chatbot = () => {
     setIsLoading(true);
 
     try {
-      const { data, error } = await supabase.functions.invoke("chat", {
-        body: { message: userMessage },
-      });
-
-      if (error) throw error;
-
-      setMessages((prev) => [
-        ...prev,
-        { role: "assistant", content: data.reply },
-      ]);
+      const reponse = await repondre(userMessage);
+      setMessages((prev) => [...prev, { role: "assistant", content: reponse }]);
     } catch (error) {
       console.error("Error sending message:", error);
       toast({
@@ -76,7 +68,7 @@ const Chatbot = () => {
 
       {/* Chatbot Window */}
       {isOpen && (
-        <Card className="fixed bottom-6 right-6 z-40 w-[380px] h-[500px] flex flex-col shadow-2xl">
+        <Card className="fixed bottom-6 right-4 z-[60] w-[calc(100vw-2rem)] max-w-[380px] h-[500px] max-h-[85vh] flex flex-col shadow-2xl">
           {/* Header */}
           <div className="flex items-center justify-between p-4 border-b bg-primary text-primary-foreground rounded-t-lg">
             <div className="flex items-center gap-2">

@@ -34,8 +34,8 @@ const MentionsLegales = () => {
             <section>
               <h2 className="text-2xl font-bold text-primary mb-4">Hébergement</h2>
               <p className="text-muted-foreground leading-relaxed">
-                Ce site est hébergé par Lovable<br />
-                Pour plus d'informations, visitez : <a href="https://lovable.dev" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">lovable.dev</a>
+                Ce site est hébergé par Vercel<br />
+                Pour plus d'informations, visitez : <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">vercel.com</a>
               </p>
             </section>
 

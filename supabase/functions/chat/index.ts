@@ -44,7 +44,7 @@ serve(async (req) => {
     }
 
     // Call Lovable AI
-    const systemPrompt = `Tu es un assistant virtuel pour MEVOS (Mission Evangélique Vase d'Onction du Salut). Tu dois répondre aux questions en français de manière chaleureuse et spirituelle.
+    const systemPrompt = `Tu es un assistant virtuel pour MEVOS (Mission Evangélique La Voie du Salut). Tu dois répondre aux questions en français de manière chaleureuse et spirituelle.
 
 Voici le contexte de la base de connaissances MEVOS:
 ${context}

@@ -6,11 +6,21 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Loader2, Shield, Users } from "lucide-react";
+import { Loader2, Mail, Shield, Users } from "lucide-react";
 import type { Tables } from "@/integrations/supabase/types";
 
 type Profile = Tables<"profiles">;
 type UserRole = Tables<"user_roles">;
+
+interface MessageRecu {
+  id: string;
+  nom: string;
+  email: string;
+  telephone: string;
+  titre: string;
+  message: string | null;
+  created_at: string;
+}
 
 interface UserWithRoles extends Profile {
   roles: UserRole[];
@@ -19,6 +29,7 @@ interface UserWithRoles extends Profile {
 const Admin = () => {
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
   const [users, setUsers] = useState<UserWithRoles[]>([]);
+  const [messages, setMessages] = useState<MessageRecu[]>([]);
   const [loading, setLoading] = useState(true);
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -45,7 +56,7 @@ const Admin = () => {
       setIsAdmin(hasAdminRole);
 
       if (hasAdminRole) {
-        await loadUsers();
+        await Promise.all([loadUsers(), loadMessages()]);
       } else {
         toast({
           title: "Accès refusé",
@@ -91,6 +102,32 @@ const Admin = () => {
         variant: "destructive",
       });
     }
+  };
+
+  const loadMessages = async () => {
+    const [contacts, demandes] = await Promise.all([
+      supabase.from("contact_messages").select("*").order("created_at", { ascending: false }).limit(100),
+      supabase.from("demandes_visite_mission").select("*").order("created_at", { ascending: false }).limit(100),
+    ]);
+
+    if (contacts.error || demandes.error) {
+      console.error("Erreur lors du chargement:", contacts.error ?? demandes.error);
+      toast({
+        title: "Erreur",
+        description: "Impossible de charger les messages.",
+        variant: "destructive",
+      });
+    }
+
+    setMessages(
+      [
+        ...(contacts.data ?? []).map((m) => ({ ...m, titre: m.sujet })),
+        ...(demandes.data ?? []).map((d) => ({
+          ...d,
+          titre: d.type_demande === "visite" ? "Demande de visite" : "Participation aux missions",
+        })),
+      ].sort((a, b) => b.created_at.localeCompare(a.created_at)),
+    );
   };
 
   const addRole = async (userId: string, role: "admin" | "moderator" | "user") => {
@@ -172,9 +209,36 @@ const Admin = () => {
           <Shield className="h-8 w-8 text-primary" />
           <div>
             <h1 className="text-3xl font-bold">Administration</h1>
-            <p className="text-muted-foreground">Gérez les utilisateurs et leurs rôles</p>
+            <p className="text-muted-foreground">Lisez les messages reçus et gérez les utilisateurs</p>
           </div>
         </div>
+
+        <Card className="mb-6">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Mail className="h-5 w-5" />
+              Messages reçus ({messages.length})
+            </CardTitle>
+            <CardDescription>Formulaire de contact, demandes de visite et de mission</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {messages.map((m) => (
+              <div key={m.id} className="rounded-md border border-border p-4">
+                <div className="flex flex-wrap justify-between gap-2">
+                  <p className="font-medium">{m.titre}</p>
+                  <p className="text-sm text-muted-foreground">{new Date(m.created_at).toLocaleString("fr-FR")}</p>
+                </div>
+                <p className="text-sm text-muted-foreground break-words">
+                  {m.nom} · {m.telephone} · {m.email}
+                </p>
+                {m.message && <p className="mt-2 whitespace-pre-wrap break-words">{m.message}</p>}
+              </div>
+            ))}
+            {messages.length === 0 && (
+              <p className="text-center py-8 text-muted-foreground">Aucun message pour le moment</p>
+            )}
+          </CardContent>
+        </Card>
 
         <Card>
           <CardHeader>
